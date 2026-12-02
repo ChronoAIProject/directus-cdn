@@ -61,6 +61,17 @@ accept_checksum() {
         fail "SHA-256 mismatch for $3"
     fi
 }
+record_verified_executable() {
+    printf '%s' "$2" > "$work/$1.path"
+}
+select_executable() {
+    if [ -f "$work/$1.path" ]; then
+        # The path ends in the command basename, so command substitution preserves it.
+        selected=$(cat "$work/$1.path")
+    else
+        selected=$(mise which "$1")
+    fi
+}
 publish_selection() {
     # $1 is the staged selection, $2 the mv destination, $3 the file to remove.
     # Installation, digest and path failures keep the previous file by exiting before this call.
@@ -232,7 +243,7 @@ mise -C "$work" install
 while read -r command expected; do
     executable=$(mise -C "$work" which "$command")
     verify "$executable" "${expected#sha256:}"
-printf '%s\n' "$executable" > "$work/$command.path"
+record_verified_executable "$command" "$executable"
 done < "$work/checksums"
 validate_target
 if [ -s "$data" ]; then
@@ -257,11 +268,7 @@ while IFS= read -r program; do
         echo "Cannot bind the installed tool over $program" >&2
         exit 1
     fi
-    if [ -f "$work/$name.path" ]; then
-        IFS= read -r selected < "$work/$name.path"
-    else
-        selected=$(mise which "$name")
-    fi
+    select_executable "$name"
     ln -sfn "$selected" "$program"
 done <<EOF
 $programs
