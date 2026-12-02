@@ -1,0 +1,54 @@
+_commit: v0.1.66
+_src_path: gh:chrono-harness/chrono-harness-copier
+check_command: chrono-harness check
+check_os: ubuntu-24.04
+dependabot_auto_merge: true
+dependabot_updates:
+-   directory: /
+    groups:
+        github-actions:
+            exclude-patterns:
+            - chrono-harness/*
+            patterns:
+            - '*'
+    package-ecosystem: github-actions
+    schedule:
+        interval: daily
+dev_branch: main
+features:
+- cache
+- ci
+- diagnostics
+- distribution
+- harness
+- host-bootstrap
+- host-release
+- inputs
+- instructions
+- judge-ci
+- judge-cost
+- judge-filemap
+- judge-mixed
+- judge-projects
+- registration
+- judge-routes
+- judge-workflow
+- pr
+- test-git
+- worktree
+- verus
+generate_check: true
+github_templates: true
+local_check_retention: false
+manage_roadmap: true
+native_check_keep_seconds: 0
+project_guide: ''
+publisher_workflow: Release
+release_plan: {}
+repository: ChronoAIProject/directus-cdn
+required_check: check
+roadmap_actions_lock: false
+strict_host_adapters: {}
+tool_install_channels: pinned
+tool_versions: {}
+
