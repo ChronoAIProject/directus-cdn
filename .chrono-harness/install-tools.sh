@@ -212,7 +212,7 @@ chrono-host-bootstrap chrono-harness/chrono-harness-host-bootstrap pinned
 chrono-host-release chrono-harness/chrono-harness-host-release pinned
 chrono-inputs chrono-harness/chrono-harness-inputs pinned
 chrono-instructions chrono-harness/chrono-harness-instructions pinned
-chrono-judge-ci chrono-harness/chrono-harness-judge-ci pinned
+chrono-judge-ci chrono-harness/chrono-harness-judge-ci v0.1.19-alpha.2
 chrono-judge-cost chrono-harness/chrono-harness-judge-cost pinned
 chrono-judge-filemap chrono-harness/chrono-harness-judge-filemap pinned
 chrono-judge-mixed chrono-harness/chrono-harness-judge-mixed pinned
